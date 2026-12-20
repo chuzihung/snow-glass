@@ -36,17 +36,17 @@ svg{width:58px;height:58px;color:#e17289;animation:snow 2.4s ease-in-out infinit
     const control=new AbortController(),timer=setTimeout(()=>control.abort(),68000);
     let encrypted;
     try{
-      const res=await fetch('./winter-8efa0c9b57.bin',{cache:'default',credentials:'omit',signal:control.signal,referrerPolicy:'no-referrer'});
+      const res=await fetch('./winter-993fcc5e01.bin',{cache:'default',credentials:'omit',signal:control.signal,referrerPolicy:'no-referrer'});
       if(!res.ok)throw Error();
       if(res.body?.getReader){
-        const rd=res.body.getReader();encrypted=new Uint8Array(9488554);let pos=0;
+        const rd=res.body.getReader();encrypted=new Uint8Array(9491433);let pos=0;
         while(true){
           const {done,value}=await rd.read();if(done)break;
-          encrypted.set(value,pos);pos+=value.length;ring.style.strokeDashoffset=1-pos/9488554;
+          encrypted.set(value,pos);pos+=value.length;ring.style.strokeDashoffset=1-pos/9491433;
         }
-        if(pos!==9488554)throw Error()
+        if(pos!==9491433)throw Error()
       }else{
-        encrypted=new Uint8Array(await res.arrayBuffer());if(encrypted.length!==9488554)throw Error()
+        encrypted=new Uint8Array(await res.arrayBuffer());if(encrypted.length!==9491433)throw Error()
       }
     }catch{msg.textContent='网络开小差啦';again.hidden=false;return}finally{clearTimeout(timer)}
     let content;
