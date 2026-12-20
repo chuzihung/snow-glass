@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffe4ec">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://ntfy.sh; img-src data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://snowfall-chime-7kr3.gcyszh.chatgpt.site; img-src data: blob:; media-src data: blob:; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>❄︎</title>
 <link rel="icon" href="data:,">
 <style>
@@ -14,38 +14,55 @@
 body{background:radial-gradient(ellipse at center,#fff7f1,#ffe4ec);display:grid;place-items:center;min-height:100vh;min-height:100dvh;margin:0;font:16px/1.6 -apple-system,system-ui,sans-serif;color:#9c3d58;text-align:center}
 p{margin:.4em 1.1em}button{appearance:none;cursor:pointer;border:0;color:#fff;background:#b3385d;padding:12px 26px;font:inherit;border-radius:36px;margin-top:12px}
 svg{width:58px;height:58px;color:#e17289;animation:snow 2.4s ease-in-out infinite}
+.snowfall{position:relative;display:grid;place-items:center;width:88px;height:88px;margin:auto}.gauge{position:absolute;inset:0;animation:none;width:100%;height:100%;transform:rotate(-90deg)}#arc{transition:stroke-dashoffset .24s linear}
 @keyframes snow{0%,100%{transform:rotate(-15deg) scale(.9)}50%{transform:rotate(35deg) scale(1.08);color:#f29ba3}}
 @media(prefers-reduced-motion:reduce){svg{animation:none}}
 </style></head>
 <body><main>
-<svg viewBox="0 0 64 64" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path id="ray" d="M32 5v54M25 12l7 6 7-6M25 52l7-6 7 6"/><use href="#ray" transform="rotate(60 32 32)"/><use href="#ray" transform="rotate(120 32 32)"/></svg>
+<div class="snowfall"><svg class="gauge" viewBox="0 0 76 76" fill="none" aria-hidden="true"><circle cx="38" cy="38" r="34" stroke="#ffcdd885" stroke-width="1.4"/><circle id="arc" cx="38" cy="38" r="34" pathLength="1" stroke="#ea9aa2" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg><svg viewBox="0 0 64 64" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path id="ray" d="M32 5v54M25 12l7 6 7-6M25 52l7-6 7 6"/><use href="#ray" transform="rotate(60 32 32)"/><use href="#ray" transform="rotate(120 32 32)"/></svg></div>
 <p id="msg" role="status"></p><button hidden id="again">再试一下</button>
 <noscript>请用浏览器打开原链接</noscript>
 </main>
 <script>
 (()=>{
-  const msg=document.querySelector('#msg'),again=document.querySelector('#again');
+  const ring=document.querySelector('#arc'),msg=document.querySelector('#msg'),again=document.querySelector('#again');
   const incomplete='用收到的完整链接打开哦';
   function bytes(s){return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0))}
   async function open(){
-    again.hidden=true;msg.textContent='';
+    again.hidden=true;msg.textContent='';ring.style.strokeDashoffset=1;
     const fragment=location.hash.slice(1);
     if(!/^[a-zA-Z0-9_-]{86}$/.test(fragment)){msg.textContent=incomplete;return}
     if(!window.crypto?.subtle){msg.textContent='用系统浏览器打开试试';return}
-    const control=new AbortController(),timer=setTimeout(()=>control.abort(),24000);
+    const control=new AbortController(),timer=setTimeout(()=>control.abort(),68000);
     let encrypted;
     try{
-      const res=await fetch('./winter-aa71eaee93.bin',{cache:'default',credentials:'omit',signal:control.signal,referrerPolicy:'no-referrer'});
+      const res=await fetch('./winter-8efa0c9b57.bin',{cache:'default',credentials:'omit',signal:control.signal,referrerPolicy:'no-referrer'});
       if(!res.ok)throw Error();
-      encrypted=new Uint8Array(await res.arrayBuffer());
-      if(encrypted.length!==3241343)throw Error();
+      if(res.body?.getReader){
+        const rd=res.body.getReader();encrypted=new Uint8Array(9488554);let pos=0;
+        while(true){
+          const {done,value}=await rd.read();if(done)break;
+          encrypted.set(value,pos);pos+=value.length;ring.style.strokeDashoffset=1-pos/9488554;
+        }
+        if(pos!==9488554)throw Error()
+      }else{
+        encrypted=new Uint8Array(await res.arrayBuffer());if(encrypted.length!==9488554)throw Error()
+      }
     }catch{msg.textContent='网络开小差啦';again.hidden=false;return}finally{clearTimeout(timer)}
     let content;
     try{
       const key=await crypto.subtle.importKey('raw',bytes(fragment).subarray(0,32),'AES-GCM',false,['decrypt']);
       const decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:encrypted.subarray(0,12)},key,encrypted.subarray(12));
-      content=new TextDecoder().decode(decoded);
-      if(!content.startsWith('<!doctype html>'))throw Error();
+      const n=new DataView(decoded).getUint32(0,true);
+      const [s,items]=JSON.parse(new TextDecoder().decode(new Uint8Array(decoded,4,n)));
+      if(!s.startsWith('<!doctype html>'))throw Error();
+      let offset=4+n;
+      const media=items.map(([type,size])=>{
+        const piece=new Uint8Array(decoded,offset,size);
+        offset+=size;return URL.createObjectURL(new Blob([piece],{type}))
+      });
+      if(offset!==decoded.byteLength)throw Error();
+      content=s.replace(/@@asset-(\d+)@@/g,(_,i)=>media[+i]);
     }catch{msg.textContent=incomplete;return}
     if(location.hash.slice(1)!==fragment)return location.reload();
     document.open();document.write(content);document.close();
