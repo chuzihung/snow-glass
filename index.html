@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://snowfall-chime-7kr3.gcyszh.chatgpt.site; img-src data: blob:; media-src data: blob:; object-src 'none'; form-action 'none'; base-uri 'none'">
-<title>❄︎</title>
+<title>第一个一百天</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -36,17 +36,17 @@ svg{width:58px;height:58px;color:#e17289;animation:snow 2.4s ease-in-out infinit
     const control=new AbortController(),timer=setTimeout(()=>control.abort(),68000);
     let encrypted;
     try{
-      const res=await fetch('./winter-993fcc5e01.bin',{cache:'default',credentials:'omit',signal:control.signal,referrerPolicy:'no-referrer'});
+      const res=await fetch('./winter-9d80d08fc2.bin',{cache:'default',credentials:'omit',signal:control.signal,referrerPolicy:'no-referrer'});
       if(!res.ok)throw Error();
       if(res.body?.getReader){
-        const rd=res.body.getReader();encrypted=new Uint8Array(9491433);let pos=0;
+        const rd=res.body.getReader();encrypted=new Uint8Array(9319298);let pos=0;
         while(true){
           const {done,value}=await rd.read();if(done)break;
-          encrypted.set(value,pos);pos+=value.length;ring.style.strokeDashoffset=1-pos/9491433;
+          encrypted.set(value,pos);pos+=value.length;ring.style.strokeDashoffset=1-pos/9319298;
         }
-        if(pos!==9491433)throw Error()
+        if(pos!==9319298)throw Error()
       }else{
-        encrypted=new Uint8Array(await res.arrayBuffer());if(encrypted.length!==9491433)throw Error()
+        encrypted=new Uint8Array(await res.arrayBuffer());if(encrypted.length!==9319298)throw Error()
       }
     }catch{msg.textContent='网络开小差啦';again.hidden=false;return}finally{clearTimeout(timer)}
     let content;
